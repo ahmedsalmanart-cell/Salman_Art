@@ -751,7 +751,6 @@ function renderP(k){
   <h4>${T('المهارات','Skills and deliverables')}</h4><div class="chipz">${tagH(p.tags,9)}</div>
   <div class="pacts">${p.v?`<button class="btn p" type="button" id="pplay">${play.replace('<svg','<svg style="fill:currentColor;stroke:none"')}${T('شغّل الفيديو','Play the video')}</button>`:''}<a class="btn g" href="#contact">${T('اطلب مشروعًا مشابهًا','Start a similar project')}</a></div></aside></div>
   <div class="pdesc">${T(para(p.d[0]),para(p.d[1]))}</div>
-  <p class="psrc">${T('الوصف مترجم عن صفحة المشروع على Upwork.','Description as published on Upwork.')}</p>
   <nav class="pnav"><a class="pn" href="#p-${pv.k}"><img src="${card(pv)}" alt=""><div><small>${T('المشروع السابق','Previous project')}</small><span><bdi>${pv.t}</bdi></span></div></a><a class="pn nx" href="#p-${nx.k}"><div><small>${T('المشروع التالي','Next project')}</small><span><bdi>${nx.t}</bdi></span></div><img src="${card(nx)}" alt=""></a></nav></div>`;
   const pb=$('#pplay'),pvid=$('#pvid');
   if(pb&&pvid)pb.addEventListener('click',()=>{pvid.scrollIntoView({behavior:R?'instant':'smooth',block:'center'});const r=pvid.play();if(r&&r.catch)r.catch(()=>{})});
