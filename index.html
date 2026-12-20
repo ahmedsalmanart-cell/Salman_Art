@@ -379,7 +379,7 @@ footer{background:var(--ink);padding:clamp(40px,6vw,72px) max(5vw,16px) 90px;ove
 .nd.ai::before{background:var(--coral);box-shadow:0 0 0 3px rgba(255,107,74,.2)}
 .nd:hover,.nd.on{border-color:var(--coral);scale:1.07;z-index:4}
 .nd.drag{cursor:grabbing;scale:1.1;box-shadow:0 18px 40px rgba(0,0,0,.55)}
-.ngv{position:absolute;left:0;top:0;translate:-50% -50%;width:36%;border-radius:12px;background:#0b1120;border:2px solid var(--coral);overflow:hidden;z-index:2;cursor:pointer;animation:ngglow 3s ease-in-out infinite}
+.ngv{position:absolute;left:0;top:0;translate:-50% -50%;width:30%;border-radius:12px;background:#0b1120;border:2px solid var(--coral);overflow:hidden;z-index:2;cursor:pointer;animation:ngglow 3s ease-in-out infinite}
 @keyframes ngglow{0%,100%{box-shadow:0 0 0 5px rgba(255,107,74,.12),0 18px 44px rgba(0,0,0,.5)}50%{box-shadow:0 0 0 10px rgba(255,107,74,.06),0 0 46px rgba(255,107,74,.35)}}
 .ngh{display:flex;align-items:center;gap:6px;padding:5px 9px;background:var(--coral);color:var(--ink);font:800 13px var(--fd);direction:ltr}
 .ngh span{font-weight:600;opacity:.75}
@@ -392,7 +392,7 @@ footer{background:var(--ink);padding:clamp(40px,6vw,72px) max(5vw,16px) 90px;ove
 .ngc{margin-top:14px;text-align:center;color:var(--mute);font-size:15px;min-height:3.3em}
 .ngc b{color:#fff;font-family:var(--fd)}
 .ngc i{color:var(--coral);font-style:normal}
-@media(max-width:600px){.ng{aspect-ratio:1/1.5}.ngv{width:58%}.nd{padding:0 11px 0 9px;gap:7px}}
+@media(max-width:600px){.ng{aspect-ratio:1/1.55}.ngv{width:46%}.nd{padding:0 11px 0 9px;gap:7px}}
 
 /* phone fixes */
 .svc div{border:1px solid rgba(255,255,255,.14)}
@@ -1022,8 +1022,8 @@ const N=[
 {k:'gp',n:'ChatGPT',x:1,a:'السكربتات والأفكار',e:'Scripts and ideas'},
 {k:'cl',n:'Claude',x:1,a:'التخطيط والكتابة',e:'Planning and writing'}];
 const LAY={
- wide:{v:[50,47],soft:[[16,12],[16,29],[16,46],[16,63],[16,80]],ai:[[84,9],[84,23],[84,37],[84,51],[84,65],[84,79]]},
- narrow:{v:[50,50],soft:[[26,8],[74,8],[26,19],[74,19],[50,30]],ai:[[26,70],[74,70],[26,81],[74,81],[26,92],[74,92]]}};
+ wide:{v:[50,50],soft:[[15,7],[31,23],[13,42],[13,62],[31,84]],ai:[[85,6],[69,20],[87,36],[87,53],[87,70],[69,88]]},
+ narrow:{v:[50,50],soft:[[22,5],[78,5],[50,15],[22,26],[78,26]],ai:[[22,72],[78,72],[22,83],[78,83],[30,95],[70,95]]}};
 let mode='',pos={},act=null,pinned=null;
 N.forEach(d=>{const b=document.createElement('button');b.type='button';b.className='nd'+(d.x?' ai':'');b.textContent=d.n;b.dataset.k=d.k;ng.appendChild(b);d.el=b});
 svg.innerHTML=N.map(d=>`<path class="${d.x?'ai':''}" data-k="${d.k}"/>`).join('')+N.map(d=>`<circle r="3.6" class="${d.x?'ai':''}" data-k="${d.k}"/>`).join('');
@@ -1038,7 +1038,8 @@ function wires(){
   const g=ng.getBoundingClientRect(),v=vw.getBoundingClientRect();svg.setAttribute('viewBox',`0 0 ${g.width} ${g.height}`);
   const vc=[v.left-g.left+v.width/2,v.top-g.top+v.height/2];
   geo=N.map((d,i)=>{const r=d.el.getBoundingClientRect(),c=[r.left-g.left+r.width/2,r.top-g.top+r.height/2],dx=vc[0]-c[0],dy=vc[1]-c[1];let a,b,t1,t2;
-    if(mode==='wide'?Math.abs(dx)>Math.abs(dy)*.3:Math.abs(dx)>Math.abs(dy)*2.5){const s=Math.sign(dx);a=[c[0]+s*r.width/2,c[1]];b=[vc[0]-s*v.width/2,Math.min(vc[1]+v.height*.38,Math.max(vc[1]-v.height*.38,c[1]))];const k=Math.abs(b[0]-a[0])*.55;t1=[a[0]+s*k,a[1]];t2=[b[0]-s*k,b[1]]}
+    const gapX=Math.abs(dx)-r.width/2-v.width/2,gapY=Math.abs(dy)-r.height/2-v.height/2;
+    if(gapX>24&&(mode==='wide'||gapY<24)){const s=Math.sign(dx);a=[c[0]+s*r.width/2,c[1]];b=[vc[0]-s*v.width/2,Math.min(vc[1]+v.height*.38,Math.max(vc[1]-v.height*.38,c[1]))];const k=Math.abs(b[0]-a[0])*.55;t1=[a[0]+s*k,a[1]];t2=[b[0]-s*k,b[1]]}
     else{const s=Math.sign(dy);a=[c[0],c[1]+s*r.height/2];b=[Math.min(vc[0]+v.width*.4,Math.max(vc[0]-v.width*.4,c[0])),vc[1]-s*v.height/2];const k=Math.abs(b[1]-a[1])*.55;t1=[a[0],a[1]+s*k];t2=[b[0],b[1]-s*k]}
     paths[i].setAttribute('d',`M${a[0].toFixed(1)} ${a[1].toFixed(1)}C${t1[0].toFixed(1)} ${t1[1].toFixed(1)} ${t2[0].toFixed(1)} ${t2[1].toFixed(1)} ${b[0].toFixed(1)} ${b[1].toFixed(1)}`);
     return[a,t1,t2,b]});
