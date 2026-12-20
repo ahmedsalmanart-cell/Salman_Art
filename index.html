@@ -335,6 +335,8 @@ body.pv #hud{display:none}
 footer{background:var(--ink);padding:clamp(40px,6vw,72px) max(5vw,16px) 90px;overflow:hidden}
 .giant{font:900 clamp(56px,13vw,210px)/1.15 var(--fd);white-space:nowrap;text-align:center;margin-bottom:28px;user-select:none}
 .giant span{display:inline-block;background:radial-gradient(circle 240px at var(--gx,50%) var(--gy,-400px),var(--coral),#1e293b 75%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-block:.06em}
+@media(max-width:700px){.giant{white-space:normal;font-size:22vw;line-height:1;margin-bottom:24px}.giant span{padding-block:.04em}}
+@media(hover:none){.giant span{background:linear-gradient(100deg,var(--coral) 10%,var(--pink) 55%,#334155 100%);-webkit-background-clip:text;background-clip:text}}
 .ft{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 32px;align-items:center;justify-content:space-between;color:var(--mute);font-size:15px;border-top:1px solid var(--line);padding-top:20px}
 .soc{display:flex;flex-wrap:wrap;gap:4px 24px}
 .ft a{text-decoration:none;padding-block:10px;display:inline-block}
