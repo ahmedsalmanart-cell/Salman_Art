@@ -363,6 +363,37 @@ footer{background:var(--ink);padding:clamp(40px,6vw,72px) max(5vw,16px) 90px;ove
 @keyframes cf{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
 @media(max-width:520px){#hud .hb{display:none}}
 
+/* toolkit node graph */
+.ngwrap{width:min(100%,540px);margin-inline:auto}
+.ng{position:relative;aspect-ratio:1/1.08;border-radius:22px;background:#0d1322 radial-gradient(rgba(255,255,255,.1) 1px,transparent 1.3px) 0 0/18px 18px;border:1px solid var(--line);overflow:hidden;box-shadow:inset 0 0 80px rgba(0,0,0,.45)}
+.ngw{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.ngw path{fill:none;stroke:rgba(255,255,255,.22);stroke-width:2;transition:stroke .25s,stroke-width .25s,opacity .25s}
+.ngw path.ai{stroke:rgba(255,107,74,.38)}
+.ngw path.on{stroke:var(--coral);stroke-width:3.5;opacity:1}
+.ngw circle{fill:#fff;transition:opacity .25s}
+.ngw circle.ai{fill:var(--coral)}
+.ng.focus .ngw path:not(.on),.ng.focus .ngw circle:not(.on){opacity:.18}
+.nd{position:absolute;left:0;top:0;translate:-50% -50%;display:flex;align-items:center;gap:8px;min-height:40px;padding:0 13px 0 11px;border-radius:11px;background:#1b2436;border:1.5px solid rgba(255,255,255,.2);color:#fff;font:700 13px var(--fd);white-space:nowrap;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;z-index:3;box-shadow:0 10px 24px rgba(0,0,0,.4);transition:border-color .2s,background .2s,scale .25s var(--ease)}
+.nd::before{content:"";width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.15)}
+.nd.ai{background:#2b1b18;border-color:rgba(255,107,74,.55)}
+.nd.ai::before{background:var(--coral);box-shadow:0 0 0 3px rgba(255,107,74,.2)}
+.nd:hover,.nd.on{border-color:var(--coral);scale:1.07;z-index:4}
+.nd.drag{cursor:grabbing;scale:1.1;box-shadow:0 18px 40px rgba(0,0,0,.55)}
+.ngv{position:absolute;left:0;top:0;translate:-50% -50%;width:36%;border-radius:12px;background:#0b1120;border:2px solid var(--coral);overflow:hidden;z-index:2;cursor:pointer;animation:ngglow 3s ease-in-out infinite}
+@keyframes ngglow{0%,100%{box-shadow:0 0 0 5px rgba(255,107,74,.12),0 18px 44px rgba(0,0,0,.5)}50%{box-shadow:0 0 0 10px rgba(255,107,74,.06),0 0 46px rgba(255,107,74,.35)}}
+.ngh{display:flex;align-items:center;gap:6px;padding:5px 9px;background:var(--coral);color:var(--ink);font:800 13px var(--fd);direction:ltr}
+.ngh span{font-weight:600;opacity:.75}
+.ngh i{width:7px;height:7px;border-radius:50%;background:var(--ink);animation:pulse 1.6s infinite}
+.ngs{position:relative;aspect-ratio:16/9;background:#000}
+.ngs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s}
+.ngs img.on{opacity:1}
+.ngr{display:block;margin:6px auto 0;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:rgba(11,17,32,.85);color:var(--mute);font:600 13px var(--fd);cursor:pointer}
+.ngr:hover{color:#fff;border-color:#fff}
+.ngc{margin-top:14px;text-align:center;color:var(--mute);font-size:15px;min-height:3.3em}
+.ngc b{color:#fff;font-family:var(--fd)}
+.ngc i{color:var(--coral);font-style:normal}
+@media(max-width:600px){.ng{aspect-ratio:1/1.5}.ngv{width:58%}.nd{padding:0 11px 0 9px;gap:7px}}
+
 /* phone fixes */
 .svc div{border:1px solid rgba(255,255,255,.14)}
 @media(max-width:600px){
@@ -596,10 +627,13 @@ footer{background:var(--ink);padding:clamp(40px,6vw,72px) max(5vw,16px) 90px;ove
 <section id="skills" class="band home">
 <div class="in">
 <div class="ab">
-<div class="orb">
-<div class="ring2 r1" style="--r:23"><span class="c" style="--a:60deg"><i><b class="x">Claude</b></i></span><span class="c" style="--a:120deg"><i><b class="x">Flow</b></i></span><span class="c" style="--a:240deg"><i><b>Nuke</b></i></span><span class="c" style="--a:300deg"><i><b>Photoshop</b></i></span></div>
-<div class="ring2 r2" style="--r:37"><span class="c" style="--a:0deg"><i><b>After Effects</b></i></span><span class="c" style="--a:51deg"><i><b class="x">Higgsfield</b></i></span><span class="c" style="--a:103deg"><i><b>Premiere Pro</b></i></span><span class="c" style="--a:154deg"><i><b class="x">Runway</b></i></span><span class="c" style="--a:206deg"><i><b>Illustrator</b></i></span><span class="c" style="--a:257deg"><i><b class="x">Magnific</b></i></span><span class="c" style="--a:309deg"><i><b class="x">ChatGPT</b></i></span></div>
-<div class="core" role="img" aria-label="Idea"><svg viewBox="0 0 100 100" aria-hidden="true"><g class="rays"><path d="M50 6v8M50 94v-6M14 50H6M94 50h-8M22 22l6 6M78 22l-6 6M22 78l6-6M78 78l-6-6"/></g><path class="bulb" d="M50 24a20 20 0 0 0-12 36c2.4 1.8 3.6 4.4 3.6 7.4V71h16.8v-3.6c0-3 1.2-5.6 3.6-7.4A20 20 0 0 0 50 24z"/><path class="play" d="M45 37l13 7.5-13 7.5z"/><path class="base" d="M43 77h14M45 83h10"/></svg></div>
+<div class="ngwrap">
+<div class="ng" id="ng">
+<svg class="ngw" id="ngw" aria-hidden="true"></svg>
+<div class="ngv" id="ngv" role="button" tabindex="0" aria-label="Viewer"><div class="ngh"><i></i>Viewer1 <span>· Final</span></div><div class="ngs" id="ngs"></div></div>
+</div>
+<p class="ngc" id="ngc" aria-live="polite"></p>
+<button class="ngr" id="ngr" type="button"><span class="ar">↺ إعادة الترتيب</span><span class="en">↺ Reset</span></button>
 </div>
 <div>
 <h2><span class="ar">ما أقدّمه لمشروعك</span><span class="en">What I bring to your project</span></h2>
@@ -942,9 +976,6 @@ if(fine&&!R){
   document.addEventListener('pointerover',e=>{const t=e.target.closest?e.target.closest('.card,.scr,.pn,a,button,[role=button]'):null;const v=!!(t&&(t.classList.contains('card')||t.classList.contains('scr')||t.classList.contains('pn')));cur.classList.toggle('view',v);cur.classList.toggle('big',!!t&&!v)});
   document.addEventListener('pointermove',e=>{const b=e.target.closest&&e.target.closest('.btn,#lang');if(!b)return;const r=b.getBoundingClientRect();b.style.translate=`${((e.clientX-r.left-r.width/2)*.22).toFixed(1)}px ${((e.clientY-r.top-r.height/2)*.3).toFixed(1)}px`});
   document.addEventListener('pointerout',e=>{const b=e.target.closest&&e.target.closest('.btn,#lang');if(b&&!b.contains(e.relatedTarget))b.style.translate=''});
-  const orb=$('.orb');
-  orb.addEventListener('pointermove',e=>{const r=orb.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;orb.style.transform=`perspective(900px) rotateX(${(-y*20).toFixed(1)}deg) rotateY(${(x*20).toFixed(1)}deg)`});
-  orb.addEventListener('pointerleave',()=>{orb.style.transform=''});
   gi.addEventListener('pointermove',e=>{for(const s of gi.children){const r=s.getBoundingClientRect();s.style.setProperty('--gx',(e.clientX-r.left)+'px');s.style.setProperty('--gy',(e.clientY-r.top)+'px')}});
   gi.addEventListener('pointerleave',()=>{for(const s of gi.children)s.style.setProperty('--gy','-400px')});
 }
@@ -970,6 +1001,72 @@ const tick=now=>{
   requestAnimationFrame(tick);
 };
 requestAnimationFrame(tick);
+}
+</script>
+<script>
+/* toolkit node graph: tools wired into a Viewer, draggable, tap to see how each is used */
+{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const T=(a,e)=>`<span class="ar">${a}</span><span class="en">${e}</span>`;
+const ng=document.getElementById('ng'),svg=document.getElementById('ngw'),vw=document.getElementById('ngv'),cap=document.getElementById('ngc');
+const N=[
+{k:'ae',n:'After Effects',a:'الموشن جرافيك والكومبوزيت',e:'Motion graphics and compositing'},
+{k:'pr',n:'Premiere Pro',a:'المونتاج والإيقاع وتصحيح الألوان',e:'Editing, pacing and colour'},
+{k:'ai',n:'Illustrator',a:'تجهيز عناصر الفيكتور للتحريك',e:'Vector assets ready for animation'},
+{k:'ps',n:'Photoshop',a:'تجهيز الصور وتنظيف اللقطات',e:'Image prep and shot cleanup'},
+{k:'nk',n:'Nuke',a:'الكومبوزيت بالنودز وتتبع الكاميرا',e:'Node-based compositing and tracking'},
+{k:'hf',n:'Higgsfield',x:1,a:'توليد لقطات فيديو بالذكاء الاصطناعي',e:'AI-generated video shots'},
+{k:'rw',n:'Runway',x:1,a:'فيديو ومؤثرات بالذكاء الاصطناعي',e:'AI video and effects'},
+{k:'mg',n:'Magnific',x:1,a:'رفع الجودة وإضافة التفاصيل',e:'Upscaling and added detail'},
+{k:'fl',n:'Flow',x:1,a:'بناء مشاهد سينمائية بالذكاء الاصطناعي',e:'AI-built cinematic scenes'},
+{k:'gp',n:'ChatGPT',x:1,a:'السكربتات والأفكار',e:'Scripts and ideas'},
+{k:'cl',n:'Claude',x:1,a:'التخطيط والكتابة',e:'Planning and writing'}];
+const LAY={
+ wide:{v:[50,47],soft:[[16,12],[16,29],[16,46],[16,63],[16,80]],ai:[[84,9],[84,23],[84,37],[84,51],[84,65],[84,79]]},
+ narrow:{v:[50,50],soft:[[26,8],[74,8],[26,19],[74,19],[50,30]],ai:[[26,70],[74,70],[26,81],[74,81],[26,92],[74,92]]}};
+let mode='',pos={},act=null,pinned=null;
+N.forEach(d=>{const b=document.createElement('button');b.type='button';b.className='nd'+(d.x?' ai':'');b.textContent=d.n;b.dataset.k=d.k;ng.appendChild(b);d.el=b});
+svg.innerHTML=N.map(d=>`<path class="${d.x?'ai':''}" data-k="${d.k}"/>`).join('')+N.map(d=>`<circle r="3.6" class="${d.x?'ai':''}" data-k="${d.k}"/>`).join('');
+const paths=[...svg.querySelectorAll('path')],dots=[...svg.querySelectorAll('circle')];
+function reset(){mode=ng.clientWidth<420?'narrow':'wide';const L=LAY[mode];pos={v:L.v.slice()};let s=0,a=0;N.forEach(d=>{pos[d.k]=(d.x?L.ai[a++]:L.soft[s++]).slice()});place()}
+function place(){vw.style.left=pos.v[0]+'%';vw.style.top=pos.v[1]+'%';N.forEach(d=>{d.el.style.left=pos[d.k][0]+'%';d.el.style.top=pos[d.k][1]+'%'})}
+function capText(){const d=N.find(x=>x.k===act);cap.innerHTML=d?`<b>${d.n}</b> <i>·</i> ${T(d.a,d.e)}`:T('اسحب أي أداة لتحريكها، واضغط عليها لترى كيف أستخدمها','Drag any tool to move it, tap it to see how I use it')}
+function focus(k){act=k;ng.classList.toggle('focus',!!k);N.forEach(d=>d.el.classList.toggle('on',d.k===k));paths.forEach(p=>p.classList.toggle('on',p.dataset.k===k));dots.forEach(c=>c.classList.toggle('on',c.dataset.k===k));capText()}
+// wires: cubic curves from each node to the side of the Viewer facing it
+let geo=[];
+function wires(){
+  const g=ng.getBoundingClientRect(),v=vw.getBoundingClientRect();svg.setAttribute('viewBox',`0 0 ${g.width} ${g.height}`);
+  const vc=[v.left-g.left+v.width/2,v.top-g.top+v.height/2];
+  geo=N.map((d,i)=>{const r=d.el.getBoundingClientRect(),c=[r.left-g.left+r.width/2,r.top-g.top+r.height/2],dx=vc[0]-c[0],dy=vc[1]-c[1];let a,b,t1,t2;
+    if(mode==='wide'?Math.abs(dx)>Math.abs(dy)*.3:Math.abs(dx)>Math.abs(dy)*2.5){const s=Math.sign(dx);a=[c[0]+s*r.width/2,c[1]];b=[vc[0]-s*v.width/2,Math.min(vc[1]+v.height*.38,Math.max(vc[1]-v.height*.38,c[1]))];const k=Math.abs(b[0]-a[0])*.55;t1=[a[0]+s*k,a[1]];t2=[b[0]-s*k,b[1]]}
+    else{const s=Math.sign(dy);a=[c[0],c[1]+s*r.height/2];b=[Math.min(vc[0]+v.width*.4,Math.max(vc[0]-v.width*.4,c[0])),vc[1]-s*v.height/2];const k=Math.abs(b[1]-a[1])*.55;t1=[a[0],a[1]+s*k];t2=[b[0],b[1]-s*k]}
+    paths[i].setAttribute('d',`M${a[0].toFixed(1)} ${a[1].toFixed(1)}C${t1[0].toFixed(1)} ${t1[1].toFixed(1)} ${t2[0].toFixed(1)} ${t2[1].toFixed(1)} ${b[0].toFixed(1)} ${b[1].toFixed(1)}`);
+    return[a,t1,t2,b]});
+}
+const bz=(p,t)=>{const u=1-t;return[0,1].map(j=>u*u*u*p[0][j]+3*u*u*t*p[1][j]+3*u*t*t*p[2][j]+t*t*t*p[3][j])};
+// drag nodes (and the Viewer); a press without movement selects
+function dragify(el,key,onTap){
+  let st=null;
+  el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);const g=ng.getBoundingClientRect();st={x:e.clientX,y:e.clientY,p:pos[key].slice(),g,moved:false}});
+  el.addEventListener('pointermove',e=>{if(!st)return;const dx=e.clientX-st.x,dy=e.clientY-st.y;if(!st.moved&&Math.hypot(dx,dy)<5)return;st.moved=true;el.classList.add('drag');
+    pos[key]=[Math.min(92,Math.max(8,st.p[0]+dx/st.g.width*100)),Math.min(95,Math.max(5,st.p[1]+dy/st.g.height*100))];place();wires()});
+  const end=()=>{if(!st)return;el.classList.remove('drag');if(!st.moved)onTap();st=null};
+  el.addEventListener('pointerup',end);el.addEventListener('pointercancel',()=>{if(st){el.classList.remove('drag');st=null}});
+}
+N.forEach(d=>{dragify(d.el,d.k,()=>{pinned=pinned===d.k?null:d.k;focus(pinned)});d.el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')focus(d.k)});d.el.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')focus(pinned)});d.el.addEventListener('focus',()=>focus(d.k));d.el.addEventListener('blur',()=>focus(pinned))});
+// Viewer plays frames from the work
+const F=['frames/h-gasgas.jpg','frames/h-summer.jpg','frames/h-alfint.jpg','up/c1.jpg','frames/h-ehc.jpg','frames/h-najm.jpg','frames/h-oil.jpg','frames/h-sayara.jpg','frames/h-velan.jpg','frames/h-nearl.jpg','frames/h-acl.jpg','frames/h-rafd.jpg'];
+const ngs=document.getElementById('ngs');ngs.innerHTML=F.map((s,i)=>`<img src="${s}" alt="" loading="lazy"${i?'':' class="on"'}>`).join('');
+const vimgs=[...ngs.children];let vi=0;const nextFrame=()=>{vimgs[vi].classList.remove('on');vi=(vi+1)%vimgs.length;vimgs[vi].classList.add('on')};
+dragify(vw,'v',nextFrame);vw.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();nextFrame()}});
+document.getElementById('ngr').addEventListener('click',()=>{pinned=null;focus(null);reset();wires()});
+// loop: pulses flow from each tool into the Viewer; paused when off screen
+let vis=false,last=0,acc=0;
+const ngObs=new IntersectionObserver(es=>{vis=es[0].isIntersecting});ngObs.observe(ng);
+const ngRO=new ResizeObserver(()=>{const m=ng.clientWidth<420?'narrow':'wide';if(m!==mode)reset();wires()});ngRO.observe(ng);
+const loop=t=>{if(vis){wires();if(!RM){geo.forEach((p,i)=>{const k=((t/1700)+i*.173)%1,q=bz(p,k);dots[i].setAttribute('cx',q[0].toFixed(1));dots[i].setAttribute('cy',q[1].toFixed(1))});acc+=t-last;if(acc>2600){acc=0;nextFrame()}}}last=t;requestAnimationFrame(loop)};
+reset();capText();requestAnimationFrame(loop);
+document.getElementById('lang').addEventListener('click',()=>setTimeout(capText,0));
 }
 </script>
 </body>
