@@ -777,7 +777,7 @@ const P=[
  'Produced a comprehensive, engaging, and professional 2D motion graphics explainer video for Rafid, a digital microfinance platform designed by the Bana Fund (under the Sulaiman Al-Rajhi Foundation for Developmental Finance). The video visually walks users through the app\'s core value proposition, targeted toward productive families, and breaks down the entire digital user journey.']}
 ];
 const VAR={summer:'9/16',oil:'9/16',velan:'9/16',sayara:'1/1',nearl:'9/16',acl:'1/1'};
-P.forEach(p=>{if(p.dv||p.vo){p.v=`vid/${p.k}.mp4`;p.ar=VAR[p.k]||'16/9'}});
+P.forEach(p=>{p.t=p.t.replace(/ ([|–-]) /g,'\u00a0$1 ');if(p.dv||p.vo){p.v=`vid/${p.k}.mp4`;p.ar=VAR[p.k]||'16/9'}});
 const byK=Object.fromEntries(P.map((p,i)=>[p.k,i]));
 const card=p=>`up/k-${p.k}.jpg`;
 const tagH=(tags,n)=>tags.slice(0,n).map(t=>`<span>${T(TG[t]||t,t)}</span>`).join('');
