@@ -364,7 +364,16 @@ footer{background:var(--ink);padding:clamp(40px,6vw,72px) max(5vw,16px) 90px;ove
 @media(max-width:520px){#hud .hb{display:none}}
 
 /* phone fixes */
+.svc div{border:1px solid rgba(255,255,255,.14)}
 @media(max-width:600px){
+  .cards,.roles{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*max(5vw,16px));padding:0 max(5vw,16px) 10px;scrollbar-width:none;scroll-padding-inline:max(5vw,16px)}
+  .cards::-webkit-scrollbar,.roles::-webkit-scrollbar{display:none}
+  .cards>.card{flex:0 0 80%;scroll-snap-align:start}
+  .roles>.role{flex:0 0 86%;scroll-snap-align:start}
+  .sech{align-items:center}
+  .sech::after{content:"\2194";margin-inline-start:auto;color:var(--mute);font-size:18px}
+  .sec:has(.card:only-child) .sech::after{display:none}
+  .sec:has(.card:only-child) .card{flex-basis:100%}
   .logo{font-size:19px}
   #v2{display:none}
   h1{font-size:40px}
